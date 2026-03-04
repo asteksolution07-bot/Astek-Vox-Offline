@@ -8,6 +8,12 @@
 
 import sys
 import os
+
+# ── PyInstaller Support ─────────────────────────────────────────────
+if getattr(sys, 'frozen', False):
+    # Running as PyInstaller bundle
+    os.environ['TTS_HOME'] = os.path.join(sys._MEIPASS, '..', 'tts_home')
+
 import re
 import time
 import tempfile
